@@ -21,7 +21,7 @@ Live app: https://domjau.github.io/book-swap/ · Repo: github.com/domjau/book-sw
 - [x] Gmail app password → Supabase **Authentication → Emails → SMTP** (done 23 Nov); paste the three new templates and set Email OTP Length to 6, steps in `supabase/email-templates/README.md`
 - [x] Deploy the `send-notifications` Edge Function, add its secrets, then run `004_schedules.sql` (steps in `supabase/README.md`) – done 6 Dec, scheduled run answers OK
 - [ ] Choose the public contact email for the terms and privacy notice; confirm your full name and country can be shown there
-- [ ] Sign Supabase's Data Processing Agreement (dashboard)
+- [x] Sign Supabase's Data Processing Agreement (dashboard) – not needed: Supabase's DPA is part of its Terms of Service for every organisation (checked 6 Dec)
 - [ ] Turn on two-step login for Supabase, GitHub and Gmail
 - [ ] Test sign-up → add a book → request → chat → handover on your phone, then with 2–3 parents
 
