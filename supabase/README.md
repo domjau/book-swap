@@ -72,6 +72,24 @@ Run [`migrations/010_blocked_words_pt.sql`](migrations/010_blocked_words_pt.sql)
 
 Run [`migrations/008_catalogue.sql`](migrations/008_catalogue.sql) after 007, then the security advisor. Every listing with an ISBN saves its typed-in details (title, author, description, language, topics, age; no photos, no member id) in `catalogue`. The app checks it right after the books on the shelves and before Google Books, so the next family that scans the same book gets the details instantly, even when the first listing is gone. Members can read it; only the trigger writes it. Tests: `bash supabase/tests/catalogue_test.sh` (10 checks).
 
+## Backups (free plan)
+
+The free plan has no downloadable backups, so `.github/workflows/backup.yml` makes one every Sunday at 02:40 UTC:
+an encrypted `pg_dump` of the `public`, `auth` and `storage` schemas, kept 90 days under **Actions → backup → Artifacts**.
+It needs two repository secrets: `SUPABASE_DB_URL` (Supabase → **Connect** → **Session pooler** URI, with the database
+password filled in) and `BACKUP_PASSPHRASE` (keep a copy in your password manager). Without them the run is skipped with a warning.
+Photos in `book-photos` are not included. Run it any time with **Run workflow**.
+
+Restore (on a computer with PostgreSQL 17 tools):
+```bash
+gpg --decrypt seku-db-YYYY-MM-DD.dump.gpg > seku.dump          # asks for the passphrase
+pg_restore --list seku.dump                                     # see what's inside
+pg_restore --no-owner --no-privileges --data-only --schema=public -d "$NEW_DB_URL" seku.dump   # e.g. into a fresh project after migrations 001–011
+```
+
+The `uptime` workflow calls the database every 3 hours, which keeps a free project from pausing. GitHub turns off
+scheduled workflows in a repository with no commits for 60 days; it emails a warning first, and one click re-enables them.
+
 ## Admins
 
 There is **one open network**: anyone can sign up with their email, and everyone sees everyone's listings. There are no communities, invite codes or organisers. Moderation is done by **admins**.

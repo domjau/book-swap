@@ -1,0 +1,61 @@
+# Weekly database backup (seku seku stays on the free Supabase plan, which has no downloadable backups).
+# Every Sunday 02:40 UTC: dumps the database, encrypts it with BACKUP_PASSPHRASE and keeps it as a
+# workflow artifact for 90 days (Actions → backup → a run → Artifacts). The repository is public, so the
+# file is only ever stored encrypted. Restore steps: supabase/README.md → "Backups".
+# Needs two repository secrets (Settings → Secrets and variables → Actions):
+#   SUPABASE_DB_URL     the Session pooler connection string, with the database password filled in
+#   BACKUP_PASSPHRASE   a long random passphrase; keep a copy in your password manager, without it the backup can't be opened
+# Photos in the book-photos bucket are not included.
+name: backup
+on:
+  schedule:
+    - cron: '40 2 * * 0'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dump:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+    steps:
+      - name: Check secrets
+        id: ready
+        run: |
+          if [ -z "$DB_URL" ] || [ -z "$PASSPHRASE" ]; then
+            echo "::warning::Backup skipped: add the SUPABASE_DB_URL and BACKUP_PASSPHRASE secrets."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Install PostgreSQL 17 client
+        if: steps.ready.outputs.ok == 'true'
+        run: |
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsS -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt noble-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list >/dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client-17 >/dev/null
+      - name: Dump and encrypt
+        if: steps.ready.outputs.ok == 'true'
+        run: |
+          set -euo pipefail
+          umask 077
+          name="seku-db-$(date -u +%Y-%m-%d)"
+          /usr/lib/postgresql/17/bin/pg_dump "$DB_URL" --format=custom --no-owner --no-privileges \
+            --schema=public --schema=auth --schema=storage --file="$RUNNER_TEMP/$name.dump"
+          /usr/lib/postgresql/17/bin/pg_restore --list "$RUNNER_TEMP/$name.dump" | grep -c "TABLE DATA" | xargs echo "tables with data:"
+          gpg --batch --yes --pinentry-mode loopback --passphrase-fd 3 --symmetric --cipher-algo AES256 \
+            --output "$name.dump.gpg" "$RUNNER_TEMP/$name.dump" 3<<<"$PASSPHRASE"
+          rm -f "$RUNNER_TEMP/$name.dump"
+          ls -l "$name.dump.gpg"
+          echo "NAME=$name" >> "$GITHUB_ENV"
+      - name: Keep for 90 days
+        if: steps.ready.outputs.ok == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.NAME }}
+          path: ${{ env.NAME }}.dump.gpg
+          retention-days: 90
+          if-no-files-found: error

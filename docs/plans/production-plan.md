@@ -58,8 +58,8 @@ Security basics
 ## Phase 2 – production setup
 - [ ] **You** – Buy a domain (e.g. sekuseku.lt or .com); **Claude** sets up DNS and hosting
 - [ ] **You + Claude** – Move email from Gmail to a domain sender (Brevo or Resend) with SPF, DKIM and DMARC; Gmail has daily sending limits
-- [ ] **You** – Decide Supabase plan: the free plan pauses inactive projects and has no downloadable backups – check current terms; Pro is the safe choice at launch
-- [ ] **Claude** – Weekly backup export (if staying on free)
+- [x] **You** – Decide Supabase plan – Free (decided 6 Dec); weekly backup + 3-hourly keep-awake ping cover the gaps
+- [x] **Claude** – Weekly backup export (if staying on free) – `backup.yml`, encrypted, needs 2 repo secrets
 - [ ] **You + Claude** – Second Supabase project as "staging" for testing changes before they go live
 - [ ] **Claude** – Error monitoring (e.g. Sentry free tier) and an uptime check – uptime check done (`uptime.yml`, every 3 h); Sentry needs an account
 - [ ] **Claude** – Security headers via the new host (not possible on GitHub Pages)
