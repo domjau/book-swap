@@ -39,6 +39,7 @@ Children's book swap for families (started at a Lithuanian Saturday school in Co
 - `bash supabase/tests/isbn_lookup_test.sh` (fresh DB with 001–003, 005, 006; 16 checks) and `node supabase/functions/isbn-lookup/lnb_test.mjs` (35 checks; needs `npm i --no-save isbn3@2.0.13`).
 - `bash supabase/tests/privacy_safety_test.sh` (fresh DB with 001–003, 005–007; 50 checks) and `bash supabase/tests/catalogue_test.sh` (005–008; 10 checks), `bash supabase/tests/blocked_words_pt_test.sh` (007 + 010; 8 checks).
 - Emails: look and sign-in wording live in `supabase/email-templates/theme.mjs`; after editing it or `shell.mjs` run `node supabase/email-templates/build.mjs` (CI runs it with `--check`).
+- `bash supabase/tests/received_books_test.sh` (fresh DB with 001–003, 005, 009; 18 checks).
 - Email logic: see the first line of `supabase/functions/send-notifications/logic_test.mjs`.
 - All database tests at once: `sudo bash supabase/tests/run_all.sh`. Browser smoke test: `python3 -m http.server 8080` then `node tests/smoke.mjs`. GitHub Actions runs everything on every push.
 - Demo mode: open `?demo=1` (sample data, localStorage only).
