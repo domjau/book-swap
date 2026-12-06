@@ -64,6 +64,10 @@ Tests: `bash supabase/tests/privacy_safety_test.sh` (50 checks).
 
 Run [`migrations/010_blocked_words_pt.sql`](migrations/010_blocked_words_pt.sql) after 007 (it only adds rows to `blocked_terms`, safe to run twice). Tests: `bash supabase/tests/blocked_words_pt_test.sh` (8 checks).
 
+## Download my data + faster access rules (migration 011)
+
+[`migrations/011_export_received_speed.sql`](migrations/011_export_received_speed.sql) adds "Books I got" (`books_received`, without the member id) to `export_my_data()` and rewrites the 19 access rules so `auth.uid()` is read once per query (advisor 0003). Same rules, same results; safe to run twice. Applied on 6 Dec 2026.
+
 ## Shared catalogue (migration 008)
 
 Run [`migrations/008_catalogue.sql`](migrations/008_catalogue.sql) after 007, then the security advisor. Every listing with an ISBN saves its typed-in details (title, author, description, language, topics, age; no photos, no member id) in `catalogue`. The app checks it right after the books on the shelves and before Google Books, so the next family that scans the same book gets the details instantly, even when the first listing is gone. Members can read it; only the trigger writes it. Tests: `bash supabase/tests/catalogue_test.sh` (10 checks).
