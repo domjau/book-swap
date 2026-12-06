@@ -19,9 +19,9 @@ In-app notifications (the bell) work as soon as migration 003 has run. To also s
    |---|---|
    | `SMTP_HOST` | `smtp.gmail.com` |
    | `SMTP_PORT` | `465` |
-   | `SMTP_USER` | `pasakabookswap@gmail.com` |
+   | `SMTP_USER` | `sekusekubookswap@gmail.com` |
    | `SMTP_PASS` | the Gmail **app password** |
-   | `SMTP_FROM` | `seku seku <pasakabookswap@gmail.com>` |
+   | `SMTP_FROM` | `seku seku <sekusekubookswap@gmail.com>` |
    | `APP_URL` | `https://domjau.github.io/book-swap/` |
    | `CRON_SECRET` | a long random text you make up (e.g. 40 letters and numbers) |
 3. **Schedule it.** Under **Database → Extensions**, enable **pg_cron** and **pg_net**. Then open [`migrations/004_schedules.sql`](migrations/004_schedules.sql), replace `YOUR_CRON_SECRET` (twice) with your secret, and run it in the SQL editor. This sets up:
