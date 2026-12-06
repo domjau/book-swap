@@ -21,7 +21,7 @@ Children's book swap for families (started at a Lithuanian Saturday school in Co
 - Supabase now; may move elsewhere later. Sign-in emails currently via the app's Gmail account.
 
 ## Stack
-- Static app, no build step: `index.html`, `app.js` (hash routes, views return HTML strings), `i18n.js`, `data.js`, `terms.js`, `privacy.js`, `config.js`, `backend.js`, `styles.css`, `sw.js` (service worker: always-fresh app files, offline shell; add new app files to its SHELL list). Served from GitHub Pages.
+- Static app, no build step: `index.html`, `app.js` (hash routes, views return HTML strings), `chat.js` (request message + quick replies, pure), `i18n.js`, `data.js`, `terms.js`, `privacy.js`, `config.js`, `backend.js`, `styles.css`, `sw.js` (service worker: always-fresh app files, offline shell; add new app files to its SHELL list). Served from GitHub Pages.
 - Supabase (EU): Postgres with RLS on every table, `SECURITY DEFINER` RPCs for state changes, private `book-photos` bucket, realtime, Edge Functions `send-notifications` and `isbn-lookup` (national library lookup, cached).
 - One open network: a single group `network_id()`; admins are rows in `platform_admins`.
 - Vendored libs in `vendor/` (supabase-js, zxing-wasm, the Outfit font). Strict CSP in `index.html` – new external hosts must be added there.
@@ -40,6 +40,7 @@ Children's book swap for families (started at a Lithuanian Saturday school in Co
 - `bash supabase/tests/privacy_safety_test.sh` (fresh DB with 001–003, 005–007; 50 checks) and `bash supabase/tests/catalogue_test.sh` (005–008; 10 checks), `bash supabase/tests/blocked_words_pt_test.sh` (007 + 010; 8 checks).
 - Emails: look and sign-in wording live in `supabase/email-templates/theme.mjs`; after editing it or `shell.mjs` run `node supabase/email-templates/build.mjs` (CI runs it with `--check`).
 - `bash supabase/tests/received_books_test.sh` (fresh DB with 001–003, 005, 009; 18 checks).
+- Automatic request message + quick replies: `node tests/chat_test.mjs` (8 checks, no install).
 - Email logic: see the first line of `supabase/functions/send-notifications/logic_test.mjs`.
 - All database tests at once: `sudo bash supabase/tests/run_all.sh`. Browser smoke test: `python3 -m http.server 8080` then `node tests/smoke.mjs`. GitHub Actions runs everything on every push.
 - `node tests/photo_viewer_test.mjs` – book-page photo viewer (arrows, thumbnails, keys, touch swipe; 23 checks; uses the pre-installed Playwright/Chromium).
