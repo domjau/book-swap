@@ -42,6 +42,7 @@ Children's book swap for families (started at a Lithuanian Saturday school in Co
 - `bash supabase/tests/received_books_test.sh` (fresh DB with 001–003, 005, 009; 18 checks).
 - Email logic: see the first line of `supabase/functions/send-notifications/logic_test.mjs`.
 - All database tests at once: `sudo bash supabase/tests/run_all.sh`. Browser smoke test: `python3 -m http.server 8080` then `node tests/smoke.mjs`. GitHub Actions runs everything on every push.
+- `node tests/photo_viewer_test.mjs` – book-page photo viewer (arrows, thumbnails, keys, touch swipe; 23 checks; uses the pre-installed Playwright/Chromium).
 - Demo mode: open `?demo=1` (sample data, localStorage only).
 
 ## Commits
