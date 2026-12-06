@@ -782,6 +782,45 @@ Object.assign(window.STRINGS.en, {
   lnbCredit: 'Data: Martynas Mažvydas National Library of Lithuania, data.gov.lt.'
 });
 
+// ---- automatic request message + quick replies that answer it (chat.js)
+// The message asks "does this Saturday work?"; the owner's quick replies answer exactly that.
+Object.assign(window.STRINGS.en, {
+  rqHi: 'Hi {name}!', rqHiNoName: 'Hi!',
+  rqWantOne: 'I would love {title}.', rqWantMany: 'I would love these {n} books: {titles}.',
+  rqOffer: 'In return I can give you {titles}.', rqOfferWish: 'In return I can give you {titles} (from your wish list).',
+  rqPay: 'I will bring €{sum} for the books on sale.',
+  rqAsk: 'Would this Saturday ({day}) work for you? If not, just suggest another day.',
+  rqQuote: '“{x}”', rqAnd: '{list} and {last}', rqAndMore: '{list} and {n} more',
+  qrYesSat: 'Yes, Saturday works 🙂', qrOtherDay: 'Could we do another day?', qrGone: "Sorry, it's already gone",
+  qrAnyDay: 'Any day works for me', qrThanks: 'Thank you!', qrSeeSat: 'See you on Saturday!', qrWhere: 'Where would suit you?',
+  qrSeeYou: 'See you then!', qrLate: 'Running a few minutes late', qrMove: 'Can we move it?',
+  quickReplies: 'Quick replies'
+});
+Object.assign(window.STRINGS.lt, {
+  rqHi: 'Labas!', rqHiNoName: 'Labas!',
+  rqWantOne: 'Norėčiau knygos {title}.', rqWantMany: 'Norėčiau šių knygų ({n}): {titles}.',
+  rqOffer: 'Mainais galiu duoti {titles}.', rqOfferWish: 'Mainais galiu duoti {titles} (iš jūsų norų sąrašo).',
+  rqPay: 'Už parduodamas knygas atnešiu €{sum}.',
+  rqAsk: 'Ar tiktų šį šeštadienį ({day})? Jei ne, pasiūlykite kitą dieną.',
+  rqQuote: '„{x}“', rqAnd: '{list} ir {last}', rqAndMore: '{list} ir dar {n}',
+  qrYesSat: 'Taip, šeštadienis tinka 🙂', qrOtherDay: 'Gal galime kitą dieną?', qrGone: 'Atsiprašau, jau atiduota',
+  qrAnyDay: 'Man tinka bet kuri diena', qrThanks: 'Ačiū!', qrSeeSat: 'Iki šeštadienio!', qrWhere: 'Kur jums patogu susitikti?',
+  qrSeeYou: 'Iki susitikimo!', qrLate: 'Vėluoju kelias minutes', qrMove: 'Gal galime perkelti?',
+  quickReplies: 'Greiti atsakymai'
+});
+Object.assign(window.STRINGS.es, {
+  rqHi: '¡Hola, {name}!', rqHiNoName: '¡Hola!',
+  rqWantOne: 'Me encantaría {title}.', rqWantMany: 'Me encantarían estos {n} libros: {titles}.',
+  rqOffer: 'A cambio puedo darte {titles}.', rqOfferWish: 'A cambio puedo darte {titles} (de tu lista de deseos).',
+  rqPay: 'Llevaré {sum} € por los libros en venta.',
+  rqAsk: '¿Te viene bien este sábado ({day})? Si no, propón otro día.',
+  rqQuote: '«{x}»', rqAnd: '{list} y {last}', rqAndMore: '{list} y {n} más',
+  qrYesSat: 'Sí, el sábado me va bien 🙂', qrOtherDay: '¿Podemos otro día?', qrGone: 'Lo siento, ya no está',
+  qrAnyDay: 'Cualquier día me va bien', qrThanks: '¡Gracias!', qrSeeSat: '¡Nos vemos el sábado!', qrWhere: '¿Dónde te viene bien?',
+  qrSeeYou: '¡Nos vemos!', qrLate: 'Llego unos minutos tarde', qrMove: '¿Lo cambiamos de día?',
+  quickReplies: 'Respuestas rápidas'
+});
+
 // Privacy and safety: privacy notice, about page, report page, 18+, delete account, moderation notices, scam warnings
 Object.assign(window.STRINGS.lt, {
   privacyLink: 'Privatumo pranešimas', aboutLink: 'Apie seku seku ir duomenų šaltinius', reportInfoLink: 'Pranešti apie neteisėtą turinį',
@@ -861,6 +900,7 @@ Object.assign(window.STRINGS.en, {
   gotEmpty: 'Once you finish your first exchange, the books you get will show up here.',
   gotBought: 'Bought, {price}', gotSwapped: 'Swapped', gotGift: 'Gift',
   gotDownload: 'Download the list (CSV)'
+});
 
 // Photo viewer on a book page
 Object.assign(window.STRINGS.lt, {
@@ -874,42 +914,4 @@ Object.assign(window.STRINGS.es, {
 Object.assign(window.STRINGS.en, {
   photosOfCopy: 'Photos of this copy', photoNofM: 'Photo {n} of {m}',
   prevPhoto: 'Previous photo', nextPhoto: 'Next photo'
-
-// ---- automatic request message + quick replies that answer it (chat.js)
-// The message asks "does this Saturday work?"; the owner's quick replies answer exactly that.
-Object.assign(window.STRINGS.en, {
-  rqHi: 'Hi {name}!', rqHiNoName: 'Hi!',
-  rqWantOne: 'I would love {title}.', rqWantMany: 'I would love these {n} books: {titles}.',
-  rqOffer: 'In return I can give you {titles}.', rqOfferWish: 'In return I can give you {titles} (from your wish list).',
-  rqPay: 'I will bring €{sum} for the books on sale.',
-  rqAsk: 'Would this Saturday ({day}) work for you? If not, just suggest another day.',
-  rqQuote: '“{x}”', rqAnd: '{list} and {last}', rqAndMore: '{list} and {n} more',
-  qrYesSat: 'Yes, Saturday works 🙂', qrOtherDay: 'Could we do another day?', qrGone: "Sorry, it's already gone",
-  qrAnyDay: 'Any day works for me', qrThanks: 'Thank you!', qrSeeSat: 'See you on Saturday!', qrWhere: 'Where would suit you?',
-  qrSeeYou: 'See you then!', qrLate: 'Running a few minutes late', qrMove: 'Can we move it?',
-  quickReplies: 'Quick replies'
-});
-Object.assign(window.STRINGS.lt, {
-  rqHi: 'Labas!', rqHiNoName: 'Labas!',
-  rqWantOne: 'Norėčiau knygos {title}.', rqWantMany: 'Norėčiau šių knygų ({n}): {titles}.',
-  rqOffer: 'Mainais galiu duoti {titles}.', rqOfferWish: 'Mainais galiu duoti {titles} (iš jūsų norų sąrašo).',
-  rqPay: 'Už parduodamas knygas atnešiu €{sum}.',
-  rqAsk: 'Ar tiktų šį šeštadienį ({day})? Jei ne, pasiūlykite kitą dieną.',
-  rqQuote: '„{x}“', rqAnd: '{list} ir {last}', rqAndMore: '{list} ir dar {n}',
-  qrYesSat: 'Taip, šeštadienis tinka 🙂', qrOtherDay: 'Gal galime kitą dieną?', qrGone: 'Atsiprašau, jau atiduota',
-  qrAnyDay: 'Man tinka bet kuri diena', qrThanks: 'Ačiū!', qrSeeSat: 'Iki šeštadienio!', qrWhere: 'Kur jums patogu susitikti?',
-  qrSeeYou: 'Iki susitikimo!', qrLate: 'Vėluoju kelias minutes', qrMove: 'Gal galime perkelti?',
-  quickReplies: 'Greiti atsakymai'
-});
-Object.assign(window.STRINGS.es, {
-  rqHi: '¡Hola, {name}!', rqHiNoName: '¡Hola!',
-  rqWantOne: 'Me encantaría {title}.', rqWantMany: 'Me encantarían estos {n} libros: {titles}.',
-  rqOffer: 'A cambio puedo darte {titles}.', rqOfferWish: 'A cambio puedo darte {titles} (de tu lista de deseos).',
-  rqPay: 'Llevaré {sum} € por los libros en venta.',
-  rqAsk: '¿Te viene bien este sábado ({day})? Si no, propón otro día.',
-  rqQuote: '«{x}»', rqAnd: '{list} y {last}', rqAndMore: '{list} y {n} más',
-  qrYesSat: 'Sí, el sábado me va bien 🙂', qrOtherDay: '¿Podemos otro día?', qrGone: 'Lo siento, ya no está',
-  qrAnyDay: 'Cualquier día me va bien', qrThanks: '¡Gracias!', qrSeeSat: '¡Nos vemos el sábado!', qrWhere: '¿Dónde te viene bien?',
-  qrSeeYou: '¡Nos vemos!', qrLate: 'Llego unos minutos tarde', qrMove: '¿Lo cambiamos de día?',
-  quickReplies: 'Respuestas rápidas'
 });
